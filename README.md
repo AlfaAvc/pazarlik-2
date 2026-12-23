@@ -28,6 +28,8 @@ python3 ogrenci_baslangic.py
 
 *(Windows’ta `python3` yerine `python` yazabilirsiniz.)*
 
+Açıklamalı ve çıktıları kaydedilmiş Jupyter Notebook sürümü için **`ogrenci_baslangic.ipynb`** dosyasını Jupyter Notebook, JupyterLab veya VS Code ile açabilirsiniz.
+
 ## Zorunlu Senaryolar (A, B, C, D)
 
 | Senaryo | Parametrelerde Değişiklik | Beklenen Sonuç |
