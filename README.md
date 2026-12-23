@@ -24,9 +24,10 @@ Ek paket kurulumu gerekmez:
 
 ```bash
 python3 ogrenci_baslangic.py
+python3 ogrenci_baslangic.py --tur 30
 ```
 
-*(Windows’ta `python3` yerine `python` yazabilirsiniz.)*
+*(Windows’ta `python3` yerine `python` yazabilirsiniz. `--tur` verilmezse zorunlu 5 tur A/B/C/D testleri ve ek 30 turluk Senaryo C denemesi birlikte çalışır.)*
 
 Açıklamalı ve çıktıları kaydedilmiş Jupyter Notebook sürümü için **`ogrenci_baslangic.ipynb`** dosyasını Jupyter Notebook, JupyterLab veya VS Code ile açabilirsiniz.
 

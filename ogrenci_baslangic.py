@@ -196,5 +196,49 @@ def tum_senaryolari_test_et():
     print("Doğrulama: A, B, C, D senaryoları ve sınır testleri GEÇTİ.")
 
 
+def ek_30_tur_denemesi():
+    """Ek deneme: Senaryo C (yavaş taviz) 30 tur çalıştırılırsa 19. turda anlaşır."""
+    senaryo_c_30 = senaryo_calistir(
+        "C / Yavaş Taviz — Ek 30 Tur Denemesi",
+        {"ilk_teklif": 60, "sinir": 100, "artis": 2},
+        {"ilk_teklif": 130, "sinir": 85, "indirim": 2},
+        maksimum_tur=30,
+    )
+    assert senaryo_c_30["durum"] == "anlasma" and senaryo_c_30["tur"] == 19 and senaryo_c_30["fiyat"] == 95.0
+    print("\nEk doğrulama: Senaryo C 30 turda 19. tur ve 95.00 TL ile anlaşma sağladı (GEÇTİ).")
+
+
+def ozel_tur_calistir(maksimum_tur):
+    """Dört zorunlu senaryoyu (A, B, C, D) belirtilen maksimum tur ile çalıştırır."""
+    senaryolar = [
+        ("A / Standart", {"ilk_teklif": 60, "sinir": 100, "artis": 10}, {"ilk_teklif": 130, "sinir": 85, "indirim": 10}),
+        ("B / Uyuşmayan Sınırlar", {"ilk_teklif": 60, "sinir": 80, "artis": 10}, {"ilk_teklif": 130, "sinir": 100, "indirim": 10}),
+        ("C / Yavaş Taviz", {"ilk_teklif": 60, "sinir": 100, "artis": 2}, {"ilk_teklif": 130, "sinir": 85, "indirim": 2}),
+        ("D / Hızlı Taviz", {"ilk_teklif": 60, "sinir": 100, "artis": 15}, {"ilk_teklif": 130, "sinir": 85, "indirim": 15}),
+    ]
+    for ad, alici, satici in senaryolar:
+        senaryo_calistir(ad, alici, satici, maksimum_tur=maksimum_tur)
+
+
 if __name__ == "__main__":
-    tum_senaryolari_test_et()
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="İki akıllı ajan arasında kural tabanlı pazarlık simülasyonu."
+    )
+    parser.add_argument(
+        "--tur",
+        type=int,
+        default=None,
+        help="Özel maksimum tur sayısı (ör. --tur 30). Boş bırakılırsa zorunlu 5 tur testleri + ek 30 tur C denemesi çalışır.",
+    )
+    args = parser.parse_args()
+
+    if args.tur is not None:
+        if args.tur < 1:
+            parser.error("--tur en az 1 olmalıdır.")
+        ozel_tur_calistir(args.tur)
+    else:
+        tum_senaryolari_test_et()
+        ek_30_tur_denemesi()
+
